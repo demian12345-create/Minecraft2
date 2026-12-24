@@ -145,6 +145,6 @@ public class SurveyMapScreen extends Screen {
         List<Component> lines = new ArrayList<Component>();
         lines.add(Component.literal(String.format("X %s, Z %s", blockX, blockZ)));
         for (String oreName : column.getTopOreNames()) lines.add(Component.literal(oreName));
-        graphics.renderTooltip(font, lines, mouseX, mouseY);
+        graphics.renderComponentTooltip(font, lines, mouseX, mouseY);
     }
 }

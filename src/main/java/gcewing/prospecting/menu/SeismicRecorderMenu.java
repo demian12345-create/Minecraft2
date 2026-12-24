@@ -30,7 +30,7 @@ public class SeismicRecorderMenu extends AbstractContainerMenu {
     public SeismicRecorderMenu(int windowId, Inventory playerInventory, BlockPos pos) {
         super(ModMenus.SEISMIC_RECORDER.get(), windowId);
         this.pos = pos;
-        BlockEntity resolved =
+        SeismicRecorderBlockEntity resolved =
             playerInventory.player.level().getBlockEntity(pos) instanceof SeismicRecorderBlockEntity found ? found : null;
         this.te = resolved;
         this.data = new SimpleContainerData(2);
