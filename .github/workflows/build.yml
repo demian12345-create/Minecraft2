@@ -55,7 +55,10 @@ jobs:
             echo "Smoke test passed: mod loaded and server reached Done"
           else
             echo "::error file=run/logs/latest.log::Smoke test failed: mod load/Done not found"
-            grep -E "ERROR|Exception|Failed|Caused by" run/logs/latest.log | head -60 >> "$GITHUB_STEP_SUMMARY" || true
+            grep -E "ERROR|Exception|Failed|Caused by|What went wrong|FAILED|not found|No such" run/logs/latest.log 2>/dev/null | head -40 | while IFS= read -r line; do echo "::error file=run/logs/latest.log::$(printf '%s' "$line" | cut -c1-280)"; done
+            grep -E "What went wrong|FAILED|error:|Exception|not found" "$RUNNER_TEMP/server.log" 2>/dev/null | head -40 | while IFS= read -r line; do echo "::error::$(printf '%s' "$line" | cut -c1-280)"; done
+            grep -E "ERROR|Exception|Failed|Caused by" run/logs/latest.log 2>/dev/null | head -60 >> "$GITHUB_STEP_SUMMARY" || true
+            tail -40 run/logs/latest.log 2>/dev/null >> "$GITHUB_STEP_SUMMARY" || true
             exit 1
           fi
 
