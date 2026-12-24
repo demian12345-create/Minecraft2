@@ -78,7 +78,7 @@ public final class SurveyAreaNbt {
 
         ListTag columns = nbt.getList("columns", Tag.TAG_COMPOUND);
         for (int i = 0; i < columns.size(); i++) {
-            CompoundTag columnNbt = columns.getCompoundTag(i);
+            CompoundTag columnNbt = (CompoundTag) columns.get(i);
             int columnIndex = columnNbt.getInt("index");
             checkColumnIndex(columnIndex, columnCount);
             readOres(area, columnIndex, columnNbt.getList("ores", Tag.TAG_COMPOUND), formatVersion < 4);
@@ -115,7 +115,7 @@ public final class SurveyAreaNbt {
         int z = getZ(area, columnIndex);
         Map<String, Integer> migratedCounts = new HashMap<String, Integer>();
         for (int i = 0; i < ores.size(); i++) {
-            CompoundTag oreNbt = ores.getCompoundTag(i);
+            CompoundTag oreNbt = (CompoundTag) ores.get(i);
             String oreName = oreNbt.getString("name");
             int oreCount = oreNbt.getInt("count");
             if (migrateLegacyAliases && OreNameNormalizer.isLegacyHbmThoriumStorageName(oreName)) {

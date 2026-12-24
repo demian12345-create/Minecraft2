@@ -43,7 +43,7 @@ public class SurveyChunkSnapshot {
         return snapshot;
     }
 
-    public int getDimension() {
+    public String getDimension() {
         return dimension;
     }
 

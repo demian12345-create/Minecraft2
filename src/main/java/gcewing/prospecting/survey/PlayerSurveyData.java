@@ -157,7 +157,7 @@ public class PlayerSurveyData extends SavedData {
         SurveyAreaIndex loadedIndex = new SurveyAreaIndex();
         ListTag areas = nbt.getList("areas", Tag.TAG_COMPOUND);
         for (int i = 0; i < areas.size(); i++) try {
-            SurveyArea area = SurveyAreaNbt.read(areas.getCompoundTag(i));
+            SurveyArea area = SurveyAreaNbt.read((CompoundTag) areas.get(i));
             loadedIndex.add(area);
             loadedAreas.add(area);
         } catch (RuntimeException exception) {
@@ -174,7 +174,7 @@ public class PlayerSurveyData extends SavedData {
         if (!nbt.getBoolean("customOreSelection")) return SurveyOreSelection.showAll();
         ListTag selectedOres = nbt.getList("selectedOres", Tag.TAG_STRING);
         List<String> selectedOreNames = new ArrayList<String>(selectedOres.size());
-        for (int i = 0; i < selectedOres.size(); i++) selectedOreNames.add(selectedOres.getString(i));
+        for (int i = 0; i < selectedOres.size(); i++) selectedOreNames.add(((net.minecraft.nbt.StringTag) selectedOres.get(i)).getAsString());
         return SurveyOreSelection.custom(selectedOreNames);
     }
 

@@ -114,8 +114,8 @@ public class GSAKitBlockEntity extends BlockEntity implements MenuProvider {
         if (n > 0) {
             results = new ArrayList<Bucket>();
             for (int i = 0; i < n; i++) {
-                Bucket b = new Bucket(names.getString(i));
-                b.weight = weights.getDouble(i);
+                Bucket b = new Bucket(((StringTag) names.get(i)).getAsString());
+                b.weight = ((DoubleTag) weights.get(i)).getAsDouble();
                 results.add(b);
             }
         }

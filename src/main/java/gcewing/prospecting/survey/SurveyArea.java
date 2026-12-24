@@ -59,7 +59,7 @@ public class SurveyArea {
         return tier;
     }
 
-    public int getDimension() {
+    public String getDimension() {
         return dimension;
     }
 
