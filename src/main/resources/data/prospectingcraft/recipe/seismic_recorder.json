@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "igi",
+    "wfw",
+    "www"
+  ],
+  "key": {
+    "i": {
+      "tag": "c:ingots/iron"
+    },
+    "g": {
+      "item": "prospectingcraft:geophone"
+    },
+    "w": {
+      "tag": "c:planks"
+    },
+    "f": {
+      "item": "minecraft:feather"
+    }
+  },
+  "result": {
+    "id": "prospectingcraft:seismic_recorder",
+    "count": 1
+  }
+}

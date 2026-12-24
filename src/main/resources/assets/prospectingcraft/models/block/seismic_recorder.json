@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "bottom": "prospectingcraft:block/seismic_recorder_bottom",
+    "top": "prospectingcraft:block/seismic_recorder_top",
+    "north": "prospectingcraft:block/seismic_recorder_front",
+    "south": "prospectingcraft:block/seismic_recorder_side",
+    "west": "prospectingcraft:block/seismic_recorder_side",
+    "east": "prospectingcraft:block/seismic_recorder_side",
+    "particle": "prospectingcraft:block/seismic_recorder_side"
+  }
+}

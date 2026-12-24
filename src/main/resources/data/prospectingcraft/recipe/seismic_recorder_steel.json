@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "scs",
+    "wbw",
+    "www"
+  ],
+  "key": {
+    "s": {
+      "tag": "c:ingots/steel"
+    },
+    "c": {
+      "item": "minecraft:comparator"
+    },
+    "b": {
+      "item": "prospectingcraft:seismic_recorder"
+    },
+    "w": {
+      "tag": "c:planks"
+    }
+  },
+  "result": {
+    "id": "prospectingcraft:seismic_recorder_steel",
+    "count": 1
+  }
+}

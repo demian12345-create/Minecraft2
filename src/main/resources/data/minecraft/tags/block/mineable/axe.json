@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "prospectingcraft:seismic_recorder",
+    "prospectingcraft:seismic_recorder_steel",
+    "prospectingcraft:seismic_recorder_desh",
+    "prospectingcraft:geophone",
+    "prospectingcraft:gsa_kit"
+  ]
+}

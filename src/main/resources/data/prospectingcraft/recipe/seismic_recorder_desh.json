@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "dcd",
+    "wsw",
+    "www"
+  ],
+  "key": {
+    "d": {
+      "tag": "c:ingots/desh"
+    },
+    "c": {
+      "item": "minecraft:comparator"
+    },
+    "s": {
+      "item": "prospectingcraft:seismic_recorder_steel"
+    },
+    "w": {
+      "tag": "c:planks"
+    }
+  },
+  "result": {
+    "id": "prospectingcraft:seismic_recorder_desh",
+    "count": 1
+  }
+}

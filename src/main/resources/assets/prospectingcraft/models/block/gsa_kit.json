@@ -1,0 +1,154 @@
+{
+  "textures": {
+    "all": "prospectingcraft:block/gsa_kit",
+    "particle": "prospectingcraft:block/gsa_kit"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        3
+      ],
+      "to": [
+        15,
+        5,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "all",
+          "uv": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "up": {
+          "texture": "all",
+          "uv": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "north": {
+          "texture": "all",
+          "uv": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "south": {
+          "texture": "all",
+          "uv": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "west": {
+          "texture": "all",
+          "uv": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "east": {
+          "texture": "all",
+          "uv": [
+            0,
+            0,
+            64,
+            64
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        5,
+        1
+      ],
+      "to": [
+        15,
+        13,
+        3
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          5,
+          3
+        ],
+        "axis": "x",
+        "angle": -45,
+        "rescale": true
+      },
+      "faces": {
+        "down": {
+          "texture": "all",
+          "uv": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "up": {
+          "texture": "all",
+          "uv": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "north": {
+          "texture": "all",
+          "uv": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "south": {
+          "texture": "all",
+          "uv": [
+            0,
+            32,
+            64,
+            64
+          ]
+        },
+        "west": {
+          "texture": "all",
+          "uv": [
+            0,
+            0,
+            64,
+            64
+          ]
+        },
+        "east": {
+          "texture": "all",
+          "uv": [
+            0,
+            0,
+            64,
+            64
+          ]
+        }
+      }
+    }
+  ]
+}
