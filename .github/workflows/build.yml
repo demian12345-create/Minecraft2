@@ -42,6 +42,23 @@ jobs:
           fi
           exit $status
 
+      - name: Smoke test (dedicated server)
+        shell: bash
+        run: |
+          mkdir -p run
+          printf 'eula=true\n' > run/eula.properties
+          set +e
+          timeout -k 10s 300s ./gradlew runServer --console=plain 2>&1 | tee "$RUNNER_TEMP/server.log"
+          run_code=${PIPESTATUS[0]}
+          echo "gradle runServer exit: $run_code (124 expected from timeout after startup)"
+          if grep -q "ProspectingCraft loaded" run/logs/latest.log && grep -q "Done (" run/logs/latest.log; then
+            echo "Smoke test passed: mod loaded and server reached Done"
+          else
+            echo "::error file=run/logs/latest.log::Smoke test failed: mod load/Done not found"
+            grep -E "ERROR|Exception|Failed|Caused by" run/logs/latest.log | head -60 >> "$GITHUB_STEP_SUMMARY" || true
+            exit 1
+          fi
+
       - name: Upload mod jar
         if: success()
         uses: actions/upload-artifact@v4
