@@ -22,7 +22,23 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build with Gradle
-        run: ./gradlew build
+        shell: bash
+        run: |
+          set +e
+          ./gradlew build 2>&1 | tee "$RUNNER_TEMP/build.log"
+          status=${PIPESTATUS[0]}
+          if [ $status -ne 0 ]; then
+            echo "## Build errors" >> "$GITHUB_STEP_SUMMARY"
+            grep -E ".java:[0-9]+: error:" "$RUNNER_TEMP/build.log" | head -60 | while IFS= read -r line; do
+              echo "$line" >> "$GITHUB_STEP_SUMMARY"
+              msg=$(printf '%s' "$line" | sed -E 's/^.*: error: //')
+              file=$(printf '%s' "$line" | sed -E 's#^.*/([^:]+\.java):([0-9]+): error:.*$#\1#')
+              ln=$(printf '%s' "$line" | sed -E 's#^.*\.java:([0-9]+): error:.*$#\1#')
+              echo "::error file=${file},line=${ln}::${msg}"
+            done
+            grep -E "What went wrong|FAILED|Could not|error:" "$RUNNER_TEMP/build.log" | head -80 >> "$GITHUB_STEP_SUMMARY" || true
+          fi
+          exit $status
 
       - name: Upload mod jar
         if: success()
