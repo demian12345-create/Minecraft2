@@ -2,6 +2,7 @@ package gcewing.prospecting;
 
 import java.util.List;
 
+import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
@@ -115,6 +116,7 @@ public final class ProspectingConfig {
             "ChargedCertusQuartz=#A9C9E0");
     }
 
+    @SubscribeEvent
     static void onLoad(final ModConfigEvent event) {
         if (event.getConfig().getSpec() != SPEC) return;
         baseCellSize = BASE_CELL_SIZE.get();
