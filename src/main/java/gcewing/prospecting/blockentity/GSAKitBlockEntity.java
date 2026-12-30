@@ -123,7 +123,11 @@ public class GSAKitBlockEntity extends BlockEntity implements MenuProvider {
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return super.getUpdateTag(registries);
+        // NOTE: super.getUpdateTag() does not include saveAdditional() fields in 1.21.1,
+        // so write them explicitly or the client copy never sees owner/inventory/state.
+        CompoundTag tag = super.getUpdateTag(registries);
+        saveAdditional(tag, registries);
+        return tag;
     }
 
     @Override
