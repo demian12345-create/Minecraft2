@@ -2,8 +2,8 @@
   "parent": "minecraft:block/block",
   "textures": {
     "side": "minecraft:block/jukebox_side",
-    "post": "prospectingcraft:block/geophone_post",
-    "particle": "minecraft:block/jukebox_top"
+    "particle": "minecraft:block/jukebox_top",
+    "torch": "minecraft:block/redstone_torch"
   },
   "elements": [
     {
@@ -87,7 +87,7 @@
       ],
       "faces": {
         "up": {
-          "texture": "side",
+          "texture": "torch",
           "uv": [
             6,
             6,
@@ -96,39 +96,39 @@
           ]
         },
         "north": {
-          "texture": "post",
+          "texture": "torch",
           "uv": [
+            6,
             0,
-            0,
-            16,
-            16
+            10,
+            8
           ]
         },
         "south": {
-          "texture": "post",
+          "texture": "torch",
           "uv": [
+            6,
             0,
-            0,
-            16,
-            16
+            10,
+            8
           ]
         },
         "west": {
-          "texture": "post",
+          "texture": "torch",
           "uv": [
+            6,
             0,
-            0,
-            16,
-            16
+            10,
+            8
           ]
         },
         "east": {
-          "texture": "post",
+          "texture": "torch",
           "uv": [
+            6,
             0,
-            0,
-            16,
-            16
+            10,
+            8
           ]
         }
       }

@@ -22,8 +22,8 @@ public final class SurveyElementProvider extends MapElementRenderProvider<Survey
     private void load(SurveyElementContext context) {
         index = 0;
         if (context.dimension == null) {
-            elements = List.of();
-            builtDimension = null;
+            // No dimension known for this pass yet: keep the cached list untouched
+            // (the reader hides everything while dimension is unknown).
             return;
         }
         String dimension = context.dimension.location().toString();
@@ -58,17 +58,15 @@ public final class SurveyElementProvider extends MapElementRenderProvider<Survey
 
     @Override
     public void begin(int location, SurveyElementContext context) {
-        if (!SurveyOverlayState.isEnabled()) {
-            elements = List.of();
-            index = 0;
-            return;
-        }
+        // Always load (cheap when the cache is unchanged); never clear the cached
+        // list here or in end(), otherwise later passes in the same frame would
+        // see an empty layer even though the cache version did not change.
         load(context);
     }
 
     @Override
     public boolean hasNext(int location, SurveyElementContext context) {
-        return index < elements.size();
+        return SurveyOverlayState.isEnabled() && index < elements.size();
     }
 
     @Override
@@ -78,7 +76,7 @@ public final class SurveyElementProvider extends MapElementRenderProvider<Survey
 
     @Override
     public void end(int location, SurveyElementContext context) {
-        elements = List.of();
+        // Keep the built list cached for the next pass; only rewind the cursor.
         index = 0;
     }
 
