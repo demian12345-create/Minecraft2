@@ -86,7 +86,7 @@
       ],
       "faces": {
         "up": {
-          "texture": "torch",
+          "texture": "side",
           "uv": [
             6,
             6,
