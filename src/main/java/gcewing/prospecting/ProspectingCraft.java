@@ -14,12 +14,14 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 import gcewing.prospecting.client.screen.GSAKitScreen;
 import gcewing.prospecting.client.screen.SeismicRecorderScreen;
 import gcewing.prospecting.command.ProspectingSurveyCommand;
+import gcewing.prospecting.gametest.BlockPlacementTest;
 import gcewing.prospecting.network.ProspectingNetwork;
 import gcewing.prospecting.survey.network.SurveyChunkServerHandler;
 
@@ -39,10 +41,15 @@ public class ProspectingCraft {
         modContainer.registerConfig(ModConfig.Type.COMMON, ProspectingConfig.SPEC);
         modEventBus.addListener(this::registerCapabilities);
         modEventBus.addListener(ProspectingNetwork::register);
+        modEventBus.addListener(this::registerGameTests);
 
         NeoForge.EVENT_BUS.addListener(this::onServerTick);
         NeoForge.EVENT_BUS.addListener(ProspectingSurveyCommand::register);
         LOGGER.info("ProspectingCraft loaded (NeoForge 1.21.1 port)");
+    }
+
+    private void registerGameTests(RegisterGameTestsEvent event) {
+        event.register(BlockPlacementTest.class);
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {

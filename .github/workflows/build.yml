@@ -42,6 +42,20 @@ jobs:
           fi
           exit $status
 
+      - name: GameTest (block placement)
+        shell: bash
+        run: |
+          set +e
+          timeout -k 10s 600s ./gradlew runGameTestServer --console=plain 2>&1 | tee "$RUNNER_TEMP/gametest.log"
+          code=${PIPESTATUS[0]}
+          echo "runGameTestServer exit: $code"
+          grep -E "GAME TEST|tests passed|tests failed|FAILED|Exception|Caused by" "$RUNNER_TEMP/gametest.log" | head -40 >> "$GITHUB_STEP_SUMMARY" || true
+          grep -E "FAILED|Exception|Caused by|AssertionError" "$RUNNER_TEMP/gametest.log" | head -20 | while IFS= read -r line; do echo "::error::$(printf '%s' "$line" | cut -c1-280)"; done
+          if grep -Eq "tests failed|FAILED" "$RUNNER_TEMP/gametest.log" || ! grep -Eq "tests passed" "$RUNNER_TEMP/gametest.log"; then
+            echo "::error::GameTest run did not report all tests passed (gradle exit $code)"
+            exit 1
+          fi
+
       - name: Smoke test (dedicated server)
         shell: bash
         run: |
