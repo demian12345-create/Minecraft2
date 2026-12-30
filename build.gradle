@@ -19,6 +19,18 @@ group = mod_group_id
 
 repositories {
     mavenLocal()
+    // Xaero's World Map development artifacts (compile-time only; the mod stays optional).
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content {
+            includeGroup 'maven.modrinth'
+        }
+    }
+    maven {
+        name = 'XaeroLib'
+        url = 'https://maven.2b2t.vc/xaero'
+    }
 }
 
 base {
@@ -125,6 +137,11 @@ dependencies {
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
     // The group id is ignored when searching -- in this case, it is "blank"
     // implementation "blank:coolmod-${mc_version}:${coolmod_version}"
+
+    // Optional integration with Xaero's World Map (Ore Survey layer). Compile-only:
+    // the game runs fine without it, and XaeroBridge is only touched when it is loaded.
+    compileOnly "maven.modrinth:xaeros-world-map:neoforge-1.21.1-1.46.0"
+    compileOnly "xaero.lib:xaerolib-neoforge-1.21.1:1.7.3"
 
     // Example mod dependency using a file as dependency
     // implementation files("libs/coolmod-${mc_version}-${coolmod_version}.jar")

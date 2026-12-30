@@ -90,3 +90,12 @@ description='''${mod_description}'''
 # stop your mod loading on the server for example.
 #[features.${mod_id}]
 #openGLVersion="[3.2,)"
+
+# Optional integration: Ore Survey layer + button on Xaero's World Map (client only in practice).
+[[dependencies.${mod_id}]]
+    modId="xaeroworldmap"
+    type="optional"
+    versionRange="[1.40,)"
+    ordering="AFTER"
+    side="CLIENT"
+    reason="Ore Survey overlay layer on Xaero's World Map"

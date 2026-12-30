@@ -65,7 +65,7 @@ public class SeismicRecorderScreen extends AbstractContainerScreen<SeismicRecord
     private void drawStatus(GuiGraphics graphics) {
         SeismicRecorderBlockEntity.ReadyStatus status = currentStatus();
         int color = status.error ? 0xFFFFFF00 : 0xFF00FF00;
-        graphics.drawString(font, status.message, leftPos + 17, topPos + 48, color);
+        graphics.drawString(font, status.message, leftPos + 17, topPos + 64, color);
     }
 
     private void drawProgress(GuiGraphics graphics) {

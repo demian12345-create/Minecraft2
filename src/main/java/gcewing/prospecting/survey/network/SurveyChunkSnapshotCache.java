@@ -3,6 +3,8 @@ package gcewing.prospecting.survey.network;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 import gcewing.prospecting.survey.SurveyChunkSnapshot;
@@ -18,6 +20,7 @@ public class SurveyChunkSnapshotCache {
         0.75f,
         true);
     private final Map<Key, Long> pending = new HashMap<Key, Long>();
+    private long version;
 
     public synchronized SurveyChunkSnapshot get(String dimension, int chunkX, int chunkZ) {
         return snapshots.get(new Key(dimension, chunkX, chunkZ));
@@ -57,6 +60,7 @@ public class SurveyChunkSnapshotCache {
         }
         snapshots.put(key, snapshot);
         pending.remove(key);
+        version++;
     }
 
     public synchronized void invalidate(String dimension, int minChunkX, int minChunkZ, int maxChunkX, int maxChunkZ) {
@@ -69,11 +73,27 @@ public class SurveyChunkSnapshotCache {
                 && key.chunkZ >= minChunkZ
                 && key.chunkZ <= maxChunkZ) iterator.remove();
         }
+        version++;
     }
 
     public synchronized void clear() {
         snapshots.clear();
         pending.clear();
+        version++;
+    }
+
+    /** Cache content generation; increments whenever snapshots change. */
+    public synchronized long getVersion() {
+        return version;
+    }
+
+    /** Copy of all cached snapshots for one dimension (for map overlays). */
+    public synchronized List<SurveyChunkSnapshot> snapshotsForDimension(String dimension) {
+        List<SurveyChunkSnapshot> result = new ArrayList<SurveyChunkSnapshot>();
+        for (Map.Entry<Key, SurveyChunkSnapshot> entry : snapshots.entrySet()) {
+            if (java.util.Objects.equals(entry.getKey().dimension, dimension)) result.add(entry.getValue());
+        }
+        return result;
     }
 
     private static final class Key {

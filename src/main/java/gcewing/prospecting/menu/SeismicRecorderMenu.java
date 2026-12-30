@@ -42,12 +42,12 @@ public class SeismicRecorderMenu extends AbstractContainerMenu {
             addSlot(new MachineSlot(handler, SeismicRecorderBlockEntity.BLACK_INK_SLOT + i, 38 + 18 * i, 24));
         addSlot(new MachineSlot(handler, SeismicRecorderBlockEntity.GUNPOWDER_SLOT, 140, 67));
 
-        // Player inventory
+        // Player inventory (original texture layout: x=8, y=94, hotbar at y+58=152)
         for (int row = 0; row < 3; row++)
             for (int col = 0; col < 9; col++)
-                addSlot(new net.minecraft.world.inventory.Slot(playerInventory, 9 + row * 9 + col, 8 + col * 18, 84 + row * 18));
+                addSlot(new net.minecraft.world.inventory.Slot(playerInventory, 9 + row * 9 + col, 8 + col * 18, 94 + row * 18));
         for (int col = 0; col < 9; col++)
-            addSlot(new net.minecraft.world.inventory.Slot(playerInventory, col, 8 + col * 18, 142));
+            addSlot(new net.minecraft.world.inventory.Slot(playerInventory, col, 8 + col * 18, 152));
     }
 
     private class MachineSlot extends SlotItemHandler {

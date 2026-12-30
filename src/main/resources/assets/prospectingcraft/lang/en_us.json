@@ -43,5 +43,8 @@
   "prospectingcraft.command.ores_none": "Ore Survey display: no ores",
   "prospectingcraft.command.ores_only": "Ore Survey display only: %s",
   "prospectingcraft.command.ore_unknown": "Ore is not a selectable registered block ore: %s",
-  "item.prospectingcraft.seismic_survey.tooltip": "Right-click to open the survey map"
+  "item.prospectingcraft.seismic_survey.tooltip": "Right-click to open the survey map",
+  "prospectingcraft.map.ore_survey.on": "Ore Survey: On",
+  "prospectingcraft.map.ore_survey.off": "Ore Survey: Off",
+  "prospectingcraft.map.ore_survey.toggle": "Toggle Ore Survey layer (Shift-click: open standalone survey map)"
 }

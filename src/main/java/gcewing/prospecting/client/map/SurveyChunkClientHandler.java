@@ -3,6 +3,7 @@ package gcewing.prospecting.client.map;
 import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
 import java.io.IOException;
+import java.util.List;
 
 import org.slf4j.Logger;
 
@@ -66,6 +67,14 @@ public final class SurveyChunkClientHandler {
     }
 
     public static SurveyOreSelectionState getSelectionState() { return selectionState; }
+
+    public static List<SurveyChunkSnapshot> getSnapshots(String dimension) {
+        return CACHE.snapshotsForDimension(dimension);
+    }
+
+    public static long getCacheVersion() {
+        return CACHE.getVersion();
+    }
 
     public static void requestChunkIfNeeded(Level level, int chunkX, int chunkZ) {
         String dimension = level.dimension().location().toString();

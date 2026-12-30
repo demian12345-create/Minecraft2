@@ -37,12 +37,13 @@ public class GSAKitMenu extends AbstractContainerMenu {
         addSlot(new ValidatedSlot(handler, GSAKitBlockEntity.LITMUS_PAPER_SLOT, 116, 23));
         addSlot(new ValidatedSlot(handler, GSAKitBlockEntity.BOOK_SLOT, 171, 23));
 
-        // Rotated player inventory, matching the original GSA Kit layout.
+        // Rotated player inventory, matching the original GSA Kit layout
+        // (addPlayerSlotsRotated(player, 9, 23): main columns at x=67,49,31, hotbar column at x=9).
         for (int col = 0; col < 3; col++)
             for (int row = 0; row < 9; row++)
-                addSlot(new Slot(playerInventory, 9 + col * 9 + row, 9 + col * 18, 23 + row * 18));
+                addSlot(new Slot(playerInventory, 9 + col * 9 + row, 67 - col * 18, 23 + row * 18));
         for (int row = 0; row < 9; row++)
-            addSlot(new Slot(playerInventory, row, 63, 23 + row * 18));
+            addSlot(new Slot(playerInventory, row, 9, 23 + row * 18));
     }
 
     private class ValidatedSlot extends SlotItemHandler {
