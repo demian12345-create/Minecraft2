@@ -9,6 +9,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import gcewing.prospecting.ModBlocks;
 import gcewing.prospecting.ModItems;
@@ -23,16 +24,19 @@ public final class BlockPlacementTest {
 
     private BlockPlacementTest() {}
 
+    @PrefixGameTestTemplate(false)
     @GameTest(templateNamespace = "prospectingcraft", template = "empty3x3x3", timeoutTicks = 100)
     public static void placeBaseRecorder(GameTestHelper helper) {
         placeRecorderAndTick(helper, ModBlocks.SEISMIC_RECORDER.get().defaultBlockState());
     }
 
+    @PrefixGameTestTemplate(false)
     @GameTest(templateNamespace = "prospectingcraft", template = "empty3x3x3", timeoutTicks = 100)
     public static void placeSteelRecorder(GameTestHelper helper) {
         placeRecorderAndTick(helper, ModBlocks.SEISMIC_RECORDER_STEEL.get().defaultBlockState());
     }
 
+    @PrefixGameTestTemplate(false)
     @GameTest(templateNamespace = "prospectingcraft", template = "empty3x3x3", timeoutTicks = 100)
     public static void placeDeshRecorder(GameTestHelper helper) {
         placeRecorderAndTick(helper, ModBlocks.SEISMIC_RECORDER_DESH.get().defaultBlockState());
@@ -52,6 +56,7 @@ public final class BlockPlacementTest {
         });
     }
 
+    @PrefixGameTestTemplate(false)
     @GameTest(templateNamespace = "prospectingcraft", template = "empty3x3x3", timeoutTicks = 100)
     public static void placeGeophoneAndGsaKit(GameTestHelper helper) {
         helper.setBlock(new BlockPos(0, 1, 1), ModBlocks.GEOPHONE.get().defaultBlockState());
@@ -68,6 +73,7 @@ public final class BlockPlacementTest {
         });
     }
 
+    @PrefixGameTestTemplate(false)
     @GameTest(templateNamespace = "prospectingcraft", template = "empty3x3x3", timeoutTicks = 400)
     public static void recorderScanRuns(GameTestHelper helper) throws Exception {
         helper.setBlock(CENTER, ModBlocks.SEISMIC_RECORDER.get().defaultBlockState());
