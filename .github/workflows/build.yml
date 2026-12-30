@@ -46,11 +46,25 @@ jobs:
         shell: bash
         run: |
           set +e
+          mkdir -p run-gametest
+          [ -f run-gametest/server.properties ] || : > run-gametest/server.properties
           timeout -k 10s 600s ./gradlew runGameTestServer --console=plain 2>&1 | tee "$RUNNER_TEMP/gametest.log"
           code=${PIPESTATUS[0]}
           echo "runGameTestServer exit: $code"
-          grep -E "GAME TEST|tests passed|tests failed|FAILED|Exception|Caused by" "$RUNNER_TEMP/gametest.log" | head -40 >> "$GITHUB_STEP_SUMMARY" || true
-          grep -E "FAILED|Exception|Caused by|AssertionError" "$RUNNER_TEMP/gametest.log" | head -20 | while IFS= read -r line; do echo "::error::$(printf '%s' "$line" | cut -c1-280)"; done
+          grep -E "GAME TEST|tests passed|tests failed|FAILED|Exception|Caused by|Missing|structure" "$RUNNER_TEMP/gametest.log" | grep -v "^\s*at " | head -60 >> "$GITHUB_STEP_SUMMARY" || true
+          python3 - "$RUNNER_TEMP/gametest.log" <<'PYEOF'
+          import re, sys
+          pats = re.compile(r"Missing test structure|tests passed|tests failed|FAILED|Exception in server tick|Caused by|server\.properties|IllegalStateException|AssertionError|NullPointerException")
+          picked = []
+          for line in open(sys.argv[1], errors="replace"):
+              line = line.strip()
+              if pats.search(line) and not line.startswith("at "):
+                  picked.append(line[:280])
+              if len(picked) >= 8:
+                  break
+          for line in picked:
+              print(f"::error::{line}")
+          PYEOF
           if grep -Eq "tests failed|FAILED" "$RUNNER_TEMP/gametest.log" || ! grep -Eq "tests passed" "$RUNNER_TEMP/gametest.log"; then
             echo "::error::GameTest run did not report all tests passed (gradle exit $code)"
             exit 1
