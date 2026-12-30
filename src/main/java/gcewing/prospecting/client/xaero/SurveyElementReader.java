@@ -10,7 +10,7 @@ public final class SurveyElementReader
     extends MapElementReader<SurveyElement, SurveyElementContext, SurveyElementRenderer> {
 
     private static final int HIT_BOX = 4;
-    private static final int CULL_BOX = 16;
+    private static final int CULL_BOX = 32;
 
     @Override
     public boolean isHidden(SurveyElement element, SurveyElementContext context) {
@@ -21,12 +21,12 @@ public final class SurveyElementReader
 
     @Override
     public double getRenderX(SurveyElement element, SurveyElementContext context, float partialTicks) {
-        return element.x() + 0.5D;
+        return element.x() + element.sizeBlocks() / 2.0D;
     }
 
     @Override
     public double getRenderZ(SurveyElement element, SurveyElementContext context, float partialTicks) {
-        return element.z() + 0.5D;
+        return element.z() + element.sizeBlocks() / 2.0D;
     }
 
     @Override

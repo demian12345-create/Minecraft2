@@ -130,7 +130,7 @@ public final class SurveyElementRenderer
         pose.pushPose();
         try {
             pose.translate(partialX, partialY, 0.0D);
-            int size = (int) Math.max(1, Math.ceil(zoom));
+            int size = (int) Math.max(1, Math.ceil(zoom * element.sizeBlocks()));
             int half = size / 2;
             guiGraphics.fill(-half, -half, -half + size, -half + size, element.color());
         } finally {

@@ -1,7 +1,9 @@
 package gcewing.prospecting.client.xaero;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import xaero.map.element.MapElementRenderProvider;
 import xaero.map.element.render.ElementRenderLocation;
@@ -11,13 +13,21 @@ import gcewing.prospecting.client.map.SurveyMapStyle;
 import gcewing.prospecting.survey.SurveyChunkSnapshot;
 import gcewing.prospecting.survey.SurveyColumnSnapshot;
 
-/** Feeds ore-bearing surveyed columns (from the client snapshot cache) to Xaero. */
+/**
+ * Feeds aggregated ore-bearing survey tiles (from the client snapshot cache) to Xaero.
+ * Columns are aggregated into TILE_SIZE-block tiles; the element list is rebuilt at
+ * most every MIN_REBUILD_MS and only when the snapshot cache changed.
+ */
 public final class SurveyElementProvider extends MapElementRenderProvider<SurveyElement, SurveyElementContext> {
+
+    static final int TILE_SIZE = 4;
+    private static final long MIN_REBUILD_MS = 250L;
 
     private List<SurveyElement> elements = List.of();
     private int index;
     private String builtDimension;
     private long builtVersion = -1L;
+    private long lastBuildMillis;
 
     private void load(SurveyElementContext context) {
         index = 0;
@@ -28,15 +38,21 @@ public final class SurveyElementProvider extends MapElementRenderProvider<Survey
         }
         String dimension = context.dimension.location().toString();
         long version = SurveyChunkClientHandler.getCacheVersion();
+        if (dimension.equals(builtDimension) && version != builtVersion
+                && System.currentTimeMillis() - lastBuildMillis < MIN_REBUILD_MS) {
+            // Cache changed very recently; keep serving the previous list this pass.
+            return;
+        }
         if (!dimension.equals(builtDimension) || version != builtVersion) {
             elements = build(dimension);
             builtDimension = dimension;
             builtVersion = version;
+            lastBuildMillis = System.currentTimeMillis();
         }
     }
 
     private static List<SurveyElement> build(String dimension) {
-        List<SurveyElement> result = new ArrayList<SurveyElement>();
+        Map<Long, TileAccumulator> tiles = new LinkedHashMap<Long, TileAccumulator>();
         for (SurveyChunkSnapshot snapshot : SurveyChunkClientHandler.getSnapshots(dimension)) {
             int baseX = snapshot.getChunkX() << 4;
             int baseZ = snapshot.getChunkZ() << 4;
@@ -44,16 +60,55 @@ public final class SurveyElementProvider extends MapElementRenderProvider<Survey
                 for (int localX = 0; localX < SurveyChunkSnapshot.CHUNK_WIDTH; localX++) {
                     SurveyColumnSnapshot column = snapshot.getColumn(localX, localZ);
                     if (column.getState() != SurveyColumnSnapshot.State.ORE_BEARING) continue;
-                    int alpha = SurveyMapStyle.getRenderedOreAlpha(column.getOreAlpha());
-                    int rgb = SurveyMapStyle.getOreColor(column.getDominantOreName()) & 0xFFFFFF;
-                    int color = ((alpha & 0xFF) << 24) | rgb;
-                    result.add(new SurveyElement(
-                        dimension, baseX + localX, baseZ + localZ, color,
-                        column.getDominantOreName(), column.getTopOreNames()));
+                    int blockX = baseX + localX;
+                    int blockZ = baseZ + localZ;
+                    long key = ((long) (blockX >> 2) << 32) | (blockZ >> 2 & 0xFFFFFFFFL);
+                    tiles.computeIfAbsent(key, k -> new TileAccumulator(blockX >> 2, blockZ >> 2))
+                        .add(column);
                 }
             }
         }
+        List<SurveyElement> result = new ArrayList<SurveyElement>(tiles.size());
+        for (TileAccumulator tile : tiles.values()) {
+            result.add(tile.toElement(dimension));
+        }
         return result;
+    }
+
+    private static final class TileAccumulator {
+        private final int tileX;
+        private final int tileZ;
+        private final Map<String, Integer> dominantCounts = new LinkedHashMap<String, Integer>();
+        private final Map<String, Integer> nameCounts = new LinkedHashMap<String, Integer>();
+        private int bestAlpha;
+
+        private TileAccumulator(int tileX, int tileZ) {
+            this.tileX = tileX;
+            this.tileZ = tileZ;
+        }
+
+        private void add(SurveyColumnSnapshot column) {
+            dominantCounts.merge(column.getDominantOreName(), 1, Integer::sum);
+            for (String name : column.getTopOreNames()) nameCounts.merge(name, 1, Integer::sum);
+            bestAlpha = Math.max(bestAlpha, column.getOreAlpha());
+        }
+
+        private SurveyElement toElement(String dimension) {
+            String dominant = null;
+            int bestCount = -1;
+            for (Map.Entry<String, Integer> entry : dominantCounts.entrySet()) {
+                if (entry.getValue() > bestCount) {
+                    bestCount = entry.getValue();
+                    dominant = entry.getKey();
+                }
+            }
+            List<String> names = new ArrayList<String>(nameCounts.keySet());
+            int alpha = SurveyMapStyle.getRenderedOreAlpha(bestAlpha);
+            int rgb = SurveyMapStyle.getOreColor(dominant) & 0xFFFFFF;
+            int color = ((alpha & 0xFF) << 24) | rgb;
+            return new SurveyElement(
+                dimension, tileX * TILE_SIZE, tileZ * TILE_SIZE, TILE_SIZE, color, dominant, names);
+        }
     }
 
     @Override
