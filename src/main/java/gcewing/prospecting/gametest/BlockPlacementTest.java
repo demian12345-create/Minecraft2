@@ -113,4 +113,25 @@ public final class BlockPlacementTest {
         f.setAccessible(true);
         f.setBoolean(target, value);
     }
+
+    @GameTest(templateNamespace = "prospectingcraft", template = "empty3x3x3", timeoutTicks = 100)
+    @PrefixGameTestTemplate(false)
+    public static void recorderSyncsOwnerToClient(GameTestHelper helper) {
+        helper.setBlock(CENTER, ModBlocks.SEISMIC_RECORDER.get().defaultBlockState());
+        Level level = helper.getLevel();
+        BlockPos abs = helper.absolutePos(CENTER);
+        if (!(level.getBlockEntity(abs) instanceof SeismicRecorderBlockEntity be)) {
+            throw new IllegalStateException("Recorder BE missing after placement");
+        }
+        UUID owner = UUID.randomUUID();
+        be.setOwnerId(owner);
+        if (be.getUpdatePacket() == null) {
+            throw new IllegalStateException("getUpdatePacket() is null: client GUI would never see the owner");
+        }
+        String syncedOwner = be.getUpdateTag(level.registryAccess()).getString("ownerId");
+        if (!owner.toString().equals(syncedOwner)) {
+            throw new IllegalStateException("Update tag does not contain ownerId (got: " + syncedOwner + ")");
+        }
+        helper.succeed();
+    }
 }

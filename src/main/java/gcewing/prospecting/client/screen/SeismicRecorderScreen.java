@@ -56,10 +56,13 @@ public class SeismicRecorderScreen extends AbstractContainerScreen<SeismicRecord
 
     private SeismicRecorderBlockEntity.ReadyStatus currentStatus() {
         SeismicRecorderBlockEntity te = getMenu().getBlockEntity();
-        if (te != null) return te.getReadyStatus();
-        return getMenu().isActivated()
-            ? SeismicRecorderBlockEntity.ReadyStatus.RUN
-            : SeismicRecorderBlockEntity.ReadyStatus.NEG;
+        // Client BE copy is kept in sync via getUpdatePacket, but the menu's synced
+        // status slot is authoritative if the client copy has not caught up yet.
+        if (te != null && te.getOwnerId() != null) return te.getReadyStatus();
+        int ordinal = getMenu().getSyncData().get(2);
+        SeismicRecorderBlockEntity.ReadyStatus[] values = SeismicRecorderBlockEntity.ReadyStatus.values();
+        if (ordinal >= 0 && ordinal < values.length) return values[ordinal];
+        return SeismicRecorderBlockEntity.ReadyStatus.OWN;
     }
 
     private void drawStatus(GuiGraphics graphics) {

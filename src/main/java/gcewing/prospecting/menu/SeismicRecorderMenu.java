@@ -33,7 +33,9 @@ public class SeismicRecorderMenu extends AbstractContainerMenu {
         SeismicRecorderBlockEntity resolved =
             playerInventory.player.level().getBlockEntity(pos) instanceof SeismicRecorderBlockEntity found ? found : null;
         this.te = resolved;
-        this.data = new SimpleContainerData(2);
+        this.data = new SimpleContainerData(3);
+        // Slot 2 mirrors the server-computed readiness status for the client GUI.
+        if (resolved != null) this.data.set(2, resolved.getReadyStatus().ordinal());
         addDataSlots(this.data);
 
         ItemStackHandler handler = te != null ? te.getInventory() : new ItemStackHandler(SeismicRecorderBlockEntity.NUM_SLOTS);
@@ -71,6 +73,7 @@ public class SeismicRecorderMenu extends AbstractContainerMenu {
         if (te != null) {
             data.set(0, te.isActivated() ? 1 : 0);
             data.set(1, te.getPhase());
+            data.set(2, te.getReadyStatus().ordinal());
         }
         super.broadcastChanges();
     }

@@ -134,11 +134,28 @@ public class SeismicRecorderBlockEntity extends BlockEntity implements MenuProvi
         try { return UUID.fromString(tag.getString(key)); } catch (IllegalArgumentException e) { return null; }
     }
 
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return super.getUpdateTag(registries);
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.Connection connection,
+                             net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket packet,
+                             HolderLookup.Provider registries) {
+        super.onDataPacket(connection, packet, registries);
+    }
+
     public void syncToClient() {
         Level lvl = getLevel();
         if (lvl != null && !lvl.isClientSide()) {
             BlockState state = getBlockState();
-            lvl.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
+            lvl.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_ALL);
         }
     }
 
