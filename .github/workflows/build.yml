@@ -54,11 +54,11 @@ jobs:
           grep -E "GAME TEST|tests passed|tests failed|FAILED|Exception|Caused by|Missing|structure" "$RUNNER_TEMP/gametest.log" | grep -v "^\s*at " | head -60 >> "$GITHUB_STEP_SUMMARY" || true
           python3 - "$RUNNER_TEMP/gametest.log" <<'PYEOF'
           import re, sys
-          pats = re.compile(r"Missing test structure|tests passed|tests failed|FAILED|Exception in server tick|Caused by|server\.properties|IllegalStateException|AssertionError|NullPointerException")
+          pats = re.compile(r"fail|error|exception|missing|assert|placeBase|placeSteel|placeDesh|placeGeophone|recorderScan|required tests", re.I)
           picked = []
           for line in open(sys.argv[1], errors="replace"):
               line = line.strip()
-              if pats.search(line) and not line.startswith("at "):
+              if pats.search(line) and not line.startswith("at ") and "> Task" not in line and "BUILD FAILED" not in line:
                   picked.append(line[:280])
               if len(picked) >= 8:
                   break

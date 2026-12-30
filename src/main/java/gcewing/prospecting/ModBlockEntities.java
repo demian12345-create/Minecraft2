@@ -16,7 +16,11 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SeismicRecorderBlockEntity>> SEISMIC_RECORDER =
         BLOCK_ENTITIES.register(
             "seismic_recorder",
-            () -> BlockEntityType.Builder.of(SeismicRecorderBlockEntity::new, ModBlocks.SEISMIC_RECORDER.get()).build(null));
+            () -> BlockEntityType.Builder
+                .of(
+                    SeismicRecorderBlockEntity::new, ModBlocks.SEISMIC_RECORDER.get(),
+                    ModBlocks.SEISMIC_RECORDER_STEEL.get(), ModBlocks.SEISMIC_RECORDER_DESH.get())
+                .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GSAKitBlockEntity>> GSA_KIT =
         BLOCK_ENTITIES.register(
